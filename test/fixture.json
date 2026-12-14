@@ -1,0 +1,90 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "11680"
+  ],
+  "sampleOptions": {
+    "month": "202611"
+  },
+  "mock": {
+    "/rest/rtms_trade": {
+      "summary": {
+        "total": 4,
+        "median_amount": 962500000,
+        "median_price_per_sqm": 13160249,
+        "median_area": 85
+      },
+      "complexes": [
+        {
+          "name": "가나아파트",
+          "count": 3,
+          "median_amount": 1180000000,
+          "median_price_per_sqm": 13887254,
+          "median_area": 85
+        },
+        {
+          "name": "다라아파트",
+          "count": 1,
+          "median_amount": 745000000,
+          "median_price_per_sqm": 12433244,
+          "median_area": 59.9
+        }
+      ],
+      "anomalies": [
+        {
+          "reasons": [
+            "직거래",
+            "단지 중위가 대비 -45%"
+          ],
+          "complex": "가나아파트",
+          "umd": "가나동",
+          "area": 84.97,
+          "floor": 3,
+          "amount": 650000000,
+          "deal_type": "직거래",
+          "deal_at": "2026-7-19"
+        }
+      ],
+      "insights": [
+        "㎡당 중위가 1316만원입니다."
+      ],
+      "cost": 50
+    }
+  },
+  "expect": {
+    "단지": "가나아파트",
+    "거래 수": 3,
+    "중위 거래가": "1,180,000,000"
+  },
+  "expectedRows": [
+    {
+      "입력값": "11680",
+      "단지": "가나아파트",
+      "거래 수": 3,
+      "중위 거래가": "1,180,000,000",
+      "㎡당 중위가": "13,887,254",
+      "중위 면적": 85,
+      "지역 중위가": "962,500,000",
+      "처리상태": "완료"
+    },
+    {
+      "입력값": "11680",
+      "단지": "다라아파트",
+      "거래 수": 1,
+      "중위 거래가": "745,000,000",
+      "㎡당 중위가": "12,433,244",
+      "중위 면적": 59.9,
+      "지역 중위가": "962,500,000",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/rtms_trade"
+  ],
+  "expectedFirstParams": {
+    "lawdCd": "11680",
+    "dealYmd": "202611",
+    "propertyType": "apt"
+  }
+}

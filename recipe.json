@@ -1,0 +1,97 @@
+{
+  "id": "apick-apt-trade-report",
+  "bin": "apt-trade-report",
+  "title": "아파트 실거래가 월간 리포트",
+  "description": "시군구 코드와 계약월로 단지별 거래 건수·중위 거래가·㎡당 가격을 정리한 월간 시세 리포트를 만듭니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "lawd5"
+  },
+  "options": [
+    {
+      "name": "month",
+      "help": "계약월 YYYYMM",
+      "required": true,
+      "normalize": "yyyymm"
+    },
+    {
+      "name": "type",
+      "help": "유형(apt·rh·sh·offi)",
+      "default": "apt",
+      "choices": [
+        "apt",
+        "rh",
+        "sh",
+        "offi"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/rtms_trade",
+      "params": {
+        "lawdCd": "{input}",
+        "dealYmd": "{opt.month}",
+        "propertyType": "{opt.type}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "단지",
+      "path": [
+        "name"
+      ]
+    },
+    {
+      "name": "거래 수",
+      "path": [
+        "count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "중위 거래가",
+      "path": [
+        "median_amount"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "㎡당 중위가",
+      "path": [
+        "median_price_per_sqm"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "중위 면적",
+      "path": [
+        "median_area"
+      ]
+    },
+    {
+      "name": "지역 중위가",
+      "path": [
+        "summary.median_amount"
+      ],
+      "fmt": "won",
+      "scope": "root"
+    }
+  ],
+  "rows": {
+    "path": [
+      "complexes"
+    ]
+  },
+  "summary": [
+    {
+      "type": "sum",
+      "col": "거래 수",
+      "title": "단지 거래 합계"
+    }
+  ],
+  "defaultFormat": "md"
+}

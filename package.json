@@ -1,0 +1,25 @@
+{
+  "name": "apick-apt-trade-report",
+  "version": "1.0.0",
+  "description": "아파트 실거래가 월간 리포트 — 시군구 코드와 계약월로 단지별 거래 건수·중위 거래가·㎡당 가격을 정리한 월간 시세 리포트를 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "apt-trade-report": "bin/apt-trade-report.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/apt-trade-report.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "realestate",
+    "trade"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
